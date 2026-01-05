@@ -433,7 +433,7 @@ export default function FinanceDashboard() {
                                     <li key={adj.id} className={adj.percent >= 0 ? 'income' : 'expense'}>
                                         <span>
                                             {adj.percent >= 0 ? '📈' : '📉'} {t?.description}: {adj.percent > 0 ? '+' : ''}{adj.percent}%
-                                            ({MONTH_NAMES_TR[adj.startMonth - 1]} {adj.startYear}'den itibaren)
+                                            ({MONTH_NAMES_TR[adj.startMonth - 1]} {adj.startYear}&apos;den itibaren)
                                         </span>
                                         <button onClick={() => removeAdjustment(adj.id)} className="remove-btn">✕</button>
                                     </li>
