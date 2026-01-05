@@ -777,103 +777,108 @@ body {
 	overflow: hidden;
 }
 
-.chart-scroll-container::-webkit-scrollbar {
-	height: 6px;
+/* Stable & Visible Chart Design */
+.sv-chart-container {
+	background: var(--card-bg);
+	border: 1px solid var(--card-border);
+	border-radius: 1.5rem;
+	padding: 3rem 1.5rem;
+	/* Alt yazılar için padding artırıldı */
+	margin: 1.5rem 0;
+	width: 100%;
 }
 
-.chart-scroll-container::-webkit-scrollbar-track {
-	background: rgba(0, 0, 0, 0.1);
-	border-radius: 10px;
+.sv-chart-inner {
+	position: relative;
+	width: 100%;
 }
 
-.chart-scroll-container::-webkit-scrollbar-thumb {
-	background: var(--card-border);
-	border-radius: 10px;
+.sv-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	overflow: visible;
+	/* Kesilmeyi engelle */
 }
 
-.zero-line {
-	stroke: var(--card-border);
-	stroke-width: 2;
-	stroke-dasharray: 4 4;
+.sv-bar-rect {
+	transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.chart-bar-rect {
-	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.sv-bar-rect.sv-focused {
+	filter: brightness(1.2) saturate(1.2);
+	transform: translateY(-5px);
 }
 
-.chart-bar-rect.active {
-	filter: brightness(1.3);
-	transform: translateY(-2px);
-}
-
-.chart-label-month {
-	fill: white;
-	font-size: 11px;
-	font-weight: 600;
-}
-
-.chart-label-year {
-	fill: var(--text-muted);
-	font-size: 9px;
-}
-
-/* Tooltip Redesign */
-.chart-premium-tooltip {
+/* Tooltip Styles - Explicit Colors */
+.sv-floating-tip {
 	position: absolute;
 	transform: translate(-50%, -10px);
-	background: rgba(15, 15, 26, 0.98);
-	border: 2px solid var(--accent-purple);
+	background: #11111d;
+	/* Koyu, mat arka plan */
+	border: 2px solid #8b5cf6;
+	/* Mor çerçeve */
 	border-radius: 1rem;
 	padding: 1rem;
-	min-width: 180px;
+	width: 200px;
 	z-index: 9999;
 	pointer-events: none;
-	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-	backdrop-filter: blur(12px);
-	animation: tooltipIn 0.2s ease-out;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+	backdrop-filter: blur(10px);
+	display: flex;
+	flex-direction: column;
+	color: white;
+	/* Tüm metinler beyaz */
 }
 
-.tooltip-header {
-	color: var(--accent-purple);
+.sv-tip-h {
+	color: #a78bfa;
+	/* Açık mor */
 	font-weight: 800;
-	font-size: 0.8rem;
+	font-size: 0.85rem;
+	margin-bottom: 0.5rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	padding-bottom: 0.4rem;
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
-	margin-bottom: 0.5rem;
-	border-bottom: 1px solid var(--card-border);
-	padding-bottom: 0.4rem;
 }
 
-.tooltip-main-val {
-	font-size: 1.4rem;
+.sv-tip-v {
+	font-size: 1.5rem;
 	font-weight: 900;
-	margin: 0.5rem 0;
+	margin-bottom: 0.75rem;
+	color: white;
 }
 
-.tooltip-main-val.pos {
-	color: var(--accent-green-light);
+.sv-tip-v.pos {
+	color: #34d399;
 }
 
-.tooltip-main-val.neg {
-	color: var(--accent-red-light);
+.sv-tip-v.neg {
+	color: #f87171;
 }
 
-.tooltip-sub {
+.sv-tip-details {
 	display: flex;
 	flex-direction: column;
 	gap: 0.3rem;
 }
 
-.sub-row {
+.sv-row {
+	font-size: 0.85rem;
 	display: flex;
 	justify-content: space-between;
-	font-size: 0.8rem;
-	color: var(--text-muted);
+	color: #9ca3af;
 }
 
-.sub-row span:last-child {
+.sv-row strong {
 	color: white;
-	font-weight: 600;
+}
+
+.sv-empty {
+	text-align: center;
+	color: var(--text-muted);
+	padding: 4rem;
 }
 
 @keyframes tooltipIn {
